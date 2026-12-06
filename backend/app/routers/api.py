@@ -16,6 +16,12 @@ class PolicyBody(BaseModel):
     止授: str | None = None
 
 
+class HangGateBody(BaseModel):
+    模式: str | None = None
+    窗秒: int | None = None
+    悬挂窗秒: int | None = None
+
+
 class DiscoverBody(BaseModel):
     客户端ID: int
     事务号: str = "xid-demo"
@@ -64,6 +70,41 @@ def request_ack(body: RequestBody):
         return svc.request_ack(body.OfferID, body.请求IP)
     except ValueError as e:
         raise HTTPException(400, str(e))
+
+
+@router.get("/悬挂闸口")
+def hang_gate_get():
+    return svc.get_hang_gate()
+
+
+@router.post("/悬挂闸口")
+def hang_gate_set(body: HangGateBody):
+    fields: dict = {}
+    if body.模式 is not None:
+        fields["mode"] = body.模式
+    win = body.窗秒 if body.窗秒 is not None else body.悬挂窗秒
+    if win is not None:
+        fields["window_sec"] = win
+    try:
+        return svc.set_hang_gate(fields)
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+
+
+# 闸口的索址单专属落点别名：规矩只听索址单新开 Offer 的这道闸
+@router.get("/索址单/闸口")
+def solicit_gate_get():
+    return svc.get_hang_gate()
+
+
+@router.post("/索址单/闸口")
+def solicit_gate_set(body: HangGateBody):
+    return hang_gate_set(body)
+
+
+@router.post("/索址单/悬挂清扫")
+def hang_sweep():
+    return svc.sweep_hangs()
 
 
 @router.get("/授址簿")

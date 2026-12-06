@@ -139,3 +139,71 @@ th { color: var(--mint); font-weight: 600; }
   .rail { height: auto; position: relative; }
   .seam-grid { grid-template-columns: 1fr; }
 }
+
+/* ---- 悬挂闸口与六处对账 ---- */
+.table-wrap { overflow-x: auto; }
+.mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 12.5px; }
+.strong { font-weight: 700; color: var(--text); }
+.muted-text { color: var(--muted); font-size: 12px; }
+.msg-err { background: #1d1010; border-color: #6b2a2a; color: #ff9b9b; }
+.form-hint { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 4px; }
+.note-line {
+  background: #101810; border: 1px solid #2a3a2e; border-left: 3px solid var(--warn);
+  border-radius: 10px; padding: 10px 14px; color: var(--muted); font-size: 13px;
+  line-height: 1.6; margin: -6px 0 16px; max-width: 78ch;
+}
+.note-line b { color: var(--warn); }
+
+.gate-panel { border-color: #2c4a36; background: linear-gradient(180deg, rgba(20,34,25,0.95), var(--card)); }
+.gate-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.gate-title { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--text); }
+.gate-owner {
+  font-family: var(--font); font-size: 11px; font-weight: 600; color: #0b0f0c;
+  background: linear-gradient(120deg, var(--mint), #7be8b4); border-radius: 999px;
+  padding: 3px 10px; margin-left: 8px; vertical-align: middle;
+}
+.gate-sub { color: var(--muted); font-size: 12.5px; margin-top: 6px; line-height: 1.55; max-width: 70ch; }
+.gate-badge {
+  display: inline-flex; align-items: center; white-space: nowrap;
+  padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 13px;
+}
+.gate-badge.allow { background: rgba(200,245,66,0.14); color: var(--acid); border: 1px solid #5a6b2a; }
+.gate-badge.void { background: rgba(255,107,107,0.14); color: var(--danger); border: 1px solid #6b2a2a; }
+.gate-controls { align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.seg-btn {
+  border: none; border-radius: 0; padding: 10px 18px; font-weight: 700; font-size: 13.5px;
+  background: #0f1611; color: var(--muted); cursor: pointer; transition: 0.15s ease;
+}
+.seg-btn + .seg-btn { border-left: 1px solid var(--line); }
+.seg-btn.seg-off:hover { color: var(--text); background: #16211a; }
+.seg-btn.seg-allow { background: linear-gradient(120deg, var(--acid), #9be86a); color: #10140f; }
+.seg-btn.seg-void { background: linear-gradient(120deg, #ff8a8a, #ff6b6b); color: #1c0d0d; }
+.win-label { min-width: 190px; }
+.win-label input { width: 100%; }
+.gate-rule {
+  border-radius: 12px; padding: 11px 14px; font-size: 13px; line-height: 1.65;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.gate-rule.rule-allow { background: rgba(200,245,66,0.07); border: 1px solid #3d4a22; color: #d7ee9a; }
+.gate-rule.rule-void { background: rgba(255,107,107,0.07); border: 1px solid #4a2626; color: #ffb3b3; }
+.gate-saved { color: var(--muted); font-size: 12px; white-space: nowrap; }
+
+.tag {
+  display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px;
+  font-weight: 600; white-space: nowrap; border: 1px solid transparent;
+}
+.tag-ok { background: rgba(61,255,168,0.13); color: var(--mint); border-color: #2a6b4e; }
+.tag-bad { background: rgba(255,107,107,0.13); color: var(--danger); border-color: #6b2a2a; }
+.tag-hang { background: rgba(255,180,84,0.13); color: var(--warn); border-color: #6b4d20; }
+.tag-allow { background: rgba(200,245,66,0.12); color: var(--acid); border-color: #4d5a22; }
+.tag-void { background: rgba(255,107,107,0.12); color: #ff8f8f; border-color: #5e2b2b; }
+.remain { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+.remain-ok { color: var(--mint); }
+.remain-hot { color: var(--danger); animation: pulse-hot 1s ease-in-out infinite; }
+@keyframes pulse-hot { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+button.mini {
+  padding: 5px 10px; font-size: 12px; border-radius: 8px; font-weight: 700;
+  background: #1a2620; color: var(--acid); border: 1px solid #33503c;
+}
+button.mini:hover { background: #223328; border-color: var(--mint); }

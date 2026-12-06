@@ -30,6 +30,10 @@ export default function Policy() {
     <div className="page">
       <h1>脉钉板</h1>
       <p className="lead">租约时长与续租节奏。止授会挡住新 Discover/Ack；粘滞与冲突探测影响选址。</p>
+      <div className="note-line">
+        这里的「租约秒」只管 Ack 成功之后租约的 T1/T2/到期寿命，是脉钉板租约秒旁读；
+        它<b>不是</b> Offer 晾着时的悬挂窗，也顶替不了索址单上的「悬挂闸口」（窗内可补 / 超时作废，窗秒在索址单拨）。
+      </div>
       <div className="panel">
         <div className="row">
           <label>
